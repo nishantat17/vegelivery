@@ -1,0 +1,32 @@
+packages:
+  - apps/*
+  - packages/*
+  - tools/*
+
+catalogMode: prefer
+
+catalog:
+  "@heroui/react": ^3.2.8
+  "@heroui/styles": ^3.2.8
+  "@types/node": ^26.6.5
+  typescript: ^7.0.2
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite-plugin-devtools-json: 1.1.2
+  vite-plus: 1.9.0
+  zod: 4.6.7
+overrides:
+  vite@*: "catalog:"
+minimumReleaseAgeExclude:
+  - "@hono/cli@1.0.0"
+  - hono@5.0.0
+allowBuilds:
+  esbuild: true
+permissions:
+  "@cloudflare/oxlint-config":
+    skills: false
+  "@tanstack/devtools-vite":
+    skills: false
+  "@tanstack/react-router":
+    skills: false
+  "@tanstack/react-start":
+    skills: false
