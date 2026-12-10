@@ -1,5 +1,5 @@
 {
-  "name": "web",
+  "name": "@vegelivery/web",
   "private": true,
   "type": "module",
   "imports": {
@@ -35,7 +35,6 @@
     "@vitejs/plugin-react": "^6.0.1",
     "typescript": "^6.0.2",
     "vite": "catalog:",
-    "vite-plugin-devtools-json": "catalog:",
     "vite-plus": "catalog:"
   },
   "pnpm": {

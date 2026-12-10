@@ -1,19 +1,24 @@
 {
-  "name": "api",
+  "name": "@vegelivery/api",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "dev": "tsx watch --env-file=.env src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "auth:generate": "auth generate --config src/lib/auth.ts --adapter drizzle --dialect postgresql --output ../../packages/db/src/schema/auth.ts --yes"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.4",
+    "@t3-oss/env-core": "catalog:",
+    "@vegelivery/db": "catalog:",
     "better-auth": "catalog:",
-    "hono": "^5.0.0"
+    "hono": "^5.0.0",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@hono/cli": "^1.0.0",
     "@types/node": "^26.1.1",
+    "auth": "catalog:",
     "tsx": "^4.23.0",
     "typescript": "^7.0.2"
   }

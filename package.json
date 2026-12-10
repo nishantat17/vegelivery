@@ -1,27 +1,28 @@
 {
-    "name": "vegelivery",
-    "version": "0.0.0",
-    "private": true,
-    "type": "module",
-    "scripts": {
-        "ready": "vp check && vp run -r test && vp run -r build",
-        "dev": "pnpm --filter web exec vp dev --port 3000"
-    },
-    "devDependencies": {
-        "@cloudflare/oxlint-config": "^0.2.0",
-        "vite-plus": "catalog:"
-    },
-    "devEngines": {
-        "packageManager": {
-            "name": "pnpm",
-            "version": "12.26.0",
-            "onFail": "download"
-        }
-    },
-    "engines": {
-        "node": ">=22.18.0"
-    },
-    "dependencies": {
-        "zod": "catalog:"
+  "name": "vegelivery",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ready": "vp check && vp run -r test && vp run -r build",
+    "dev:web": "pnpm --filter web exec vp dev --port 3000",
+    "dev:api": "pnpm --filter api exec vp dev --port 8000"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "^0.2.0",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
     }
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
 }

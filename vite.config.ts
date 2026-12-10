@@ -2,6 +2,9 @@ import cloudflare from "@cloudflare/oxlint-config/vite-plus";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  staged: {
+    "*": "vp check --fix",
+  },
   fmt: {},
   lint: {
     extends: [cloudflare],
@@ -17,5 +20,11 @@ export default defineConfig({
   },
   run: {
     cache: true,
+    tasks: {
+      serve: {
+        command: "pnpm --parallel --filter @vegelivery/web --filter @vegelivery/api run dev",
+        dependsOn: ["@vegelivery/db#build"],
+      },
+    },
   },
 });
