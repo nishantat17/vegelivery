@@ -8,7 +8,11 @@ catalogMode: prefer
 catalog:
   "@heroui/react": ^3.2.8
   "@heroui/styles": ^3.2.8
+  "@hugeicons/core-free-icons": ^4.4.0
+  "@hugeicons/react": ^1.1.10
   "@types/node": ^26.6.5
+  better-auth: 1.7.30
+  motion: 15.0.2
   typescript: ^7.0.2
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
   vite-plugin-devtools-json: 1.1.2
