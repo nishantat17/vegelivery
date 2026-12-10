@@ -96,16 +96,12 @@ function NavMenuItem({ item, pathname }: { item: NavItem; pathname: string }) {
         {item.to ? (
           <RouterLink to={item.to} onClick={closeMobileSidebar}>
             <HugeiconsIcon icon={item.icon} className="size-4" />
-            <span className="group-data-[state=collapsed]/sidebar:hidden">
-              {item.title}
-            </span>
+            <span className="group-data-[state=collapsed]/sidebar:hidden">{item.title}</span>
           </RouterLink>
         ) : (
           <a href={item.href} onClick={closeMobileSidebar}>
             <HugeiconsIcon icon={item.icon} className="size-4" />
-            <span className="group-data-[state=collapsed]/sidebar:hidden">
-              {item.title}
-            </span>
+            <span className="group-data-[state=collapsed]/sidebar:hidden">{item.title}</span>
           </a>
         )}
       </SidebarMenuButton>
@@ -157,9 +153,7 @@ export function AppSidebar() {
               </div>
               <div className="grid flex-1 text-left leading-tight group-data-[state=collapsed]/sidebar:hidden">
                 <span className="truncate font-semibold">Vegelivery</span>
-                <span className="truncate text-xs text-muted">
-                  Admin console
-                </span>
+                <span className="truncate text-xs text-muted">Admin console</span>
               </div>
             </RouterLink>
           </SidebarMenuItem>
@@ -168,11 +162,7 @@ export function AppSidebar() {
 
       <SidebarContent>
         <NavGroup label="Overview" items={mainNav} pathname={pathname} />
-        <NavGroup
-          label="Management"
-          items={managementNav}
-          pathname={pathname}
-        />
+        <NavGroup label="Management" items={managementNav} pathname={pathname} />
         <NavGroup label="Workspace" items={secondaryNav} pathname={pathname} />
       </SidebarContent>
 
@@ -180,11 +170,7 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <Dropdown>
-              <SidebarMenuButton
-                asChild
-                tooltip="Admin account"
-                className="rounded-xl"
-              >
+              <SidebarMenuButton asChild tooltip="Admin account" className="rounded-xl">
                 <Dropdown.Trigger className="w-full flex">
                   {/* <Avatar size="sm" className="size-8 rounded-full">
                     <Avatar.Fallback className="rounded-full">
@@ -192,9 +178,7 @@ export function AppSidebar() {
                     </Avatar.Fallback>
                   </Avatar> */}
                   <div className="grid flex-1 text-left leading-tight group-data-[state=collapsed]/sidebar:hidden">
-                    <span className="truncate text-sm font-medium">
-                      Admin User
-                    </span>
+                    <span className="truncate text-sm font-medium">Admin User</span>
                   </div>
                   <HugeiconsIcon
                     icon={UnfoldMoreIcon}
@@ -205,24 +189,14 @@ export function AppSidebar() {
               <Dropdown.Popover placement="top" className="min-w-56">
                 <Dropdown.Menu aria-label="Account actions">
                   <Dropdown.Item id="profile" textValue="Profile">
-                    <HugeiconsIcon
-                      icon={UserIcon}
-                      className="size-4 text-muted"
-                    />
+                    <HugeiconsIcon icon={UserIcon} className="size-4 text-muted" />
                     <Label>Profile</Label>
                   </Dropdown.Item>
                   <Dropdown.Item id="settings" textValue="Settings">
-                    <HugeiconsIcon
-                      icon={Settings01Icon}
-                      className="size-4 text-muted"
-                    />
+                    <HugeiconsIcon icon={Settings01Icon} className="size-4 text-muted" />
                     <Label>Settings</Label>
                   </Dropdown.Item>
-                  <Dropdown.Item
-                    id="logout"
-                    textValue="Log out"
-                    variant="danger"
-                  >
+                  <Dropdown.Item id="logout" textValue="Log out" variant="danger">
                     <HugeiconsIcon icon={LogOutIcon} className="size-4" />
                     <Label>Log out</Label>
                   </Dropdown.Item>
