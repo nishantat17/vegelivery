@@ -9,10 +9,15 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.4",
+    "@hono/zod-openapi": "catalog:",
+    "@logtape/hono": "catalog:",
+    "@logtape/logtape": "catalog:",
+    "@scalar/hono-api-reference": "catalog:",
     "@t3-oss/env-core": "catalog:",
     "@vegelivery/db": "catalog:",
     "better-auth": "catalog:",
     "hono": "^5.0.0",
+    "resend": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

@@ -8,9 +8,13 @@ catalogMode: prefer
 catalog:
   "@heroui/react": ^3.2.8
   "@heroui/styles": ^3.2.8
+  "@hono/zod-openapi": ^1.6.4
   "@hugeicons/core-free-icons": ^4.4.0
   "@hugeicons/react": ^1.1.10
+  "@logtape/hono": 2.4.3
+  "@logtape/logtape": 2.4.3
   "@neondatabase/serverless": ^1.2.2
+  "@scalar/hono-api-reference": 0.12.30
   "@t3-oss/env-core": 0.13.11
   "@types/mdx": 2.0.14
   "@types/node": ^26.6.5
@@ -26,6 +30,7 @@ catalog:
   fumadocs-ui: npm:@fumadocs/base-ui@16.20.2
   motion: 15.0.2
   pg: 8.23.1
+  resend: 6.43.1
   tsx: ^4.23.15
   typescript: ^7.0.2
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0

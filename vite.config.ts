@@ -9,7 +9,7 @@ export default defineConfig({
   lint: {
     extends: [cloudflare],
     env: cloudflare.env,
-    ignorePatterns: cloudflare.ignorePatterns,
+    ignorePatterns: [...cloudflare.ignorePatterns, "*.gen.ts"],
     options: { typeCheck: true },
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: {
@@ -22,7 +22,8 @@ export default defineConfig({
     cache: true,
     tasks: {
       serve: {
-        command: "pnpm --parallel --filter @vegelivery/web --filter @vegelivery/api run dev",
+        command:
+          "FORCE_COLOR=1 pnpm --color=always --parallel --filter @vegelivery/web --filter @vegelivery/api run dev",
         dependsOn: ["@vegelivery/db#build"],
       },
     },

@@ -1,4 +1,3 @@
-// oxlint-disable-next-line unicorn/no-abusive-eslint-disable
 /* eslint-disable */
 
 // @ts-nocheck
