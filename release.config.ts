@@ -2,8 +2,8 @@ import type { GlobalConfig } from "semantic-release";
 
 const config: GlobalConfig = {
   branches: ["main"],
-  tagFormat: "",
-  repositoryUrl: "",
+  tagFormat: "v${version}",
+  repositoryUrl: "https://github.com/nishantat17/vegelivery.git",
   plugins: [
     "@semantic-release/commit-analyzer",
     "@semantic-release/release-notes-generator",
