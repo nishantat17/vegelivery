@@ -18,7 +18,10 @@
     "@commitlint/cli": "catalog:",
     "@commitlint/config-conventional": "catalog:",
     "@commitlint/types": "catalog:",
+    "@semantic-release/exec": "catalog:",
+    "@semantic-release/git": "catalog:",
     "cz-conventional-changelog": "catalog:",
+    "semantic-release": "catalog:",
     "vite-plus": "catalog:"
   },
   "config": {
@@ -35,5 +38,6 @@
   },
   "engines": {
     "node": ">=22.18.0"
-  }
+  },
+  "releaseNumber": 1
 }

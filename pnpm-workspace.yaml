@@ -18,6 +18,8 @@ catalog:
   "@logtape/logtape": 2.4.3
   "@neondatabase/serverless": ^1.2.2
   "@scalar/hono-api-reference": 0.12.30
+  "@semantic-release/exec": 7.1.0
+  "@semantic-release/git": 11.0.1
   "@t3-oss/env-core": 0.13.11
   "@types/mdx": 2.0.14
   "@types/node": ^26.6.5
@@ -36,6 +38,7 @@ catalog:
   motion: 15.0.2
   pg: 8.23.1
   resend: 6.43.1
+  semantic-release: 26.0.2
   tsx: ^4.23.15
   typescript: ^7.0.2
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
