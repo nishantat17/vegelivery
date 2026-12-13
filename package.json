@@ -6,7 +6,8 @@
   "scripts": {
     "ready": "vp check && vp run -r test && vp run -r build",
     "dev:web": "pnpm --filter web exec vp dev --port 3000",
-    "dev:api": "pnpm --filter api run dev"
+    "dev:api": "pnpm --filter api run dev",
+    "commit": "cz"
   },
   "dependencies": {
     "commitizen": "catalog:",
@@ -17,7 +18,13 @@
     "@commitlint/cli": "catalog:",
     "@commitlint/config-conventional": "catalog:",
     "@commitlint/types": "catalog:",
+    "cz-conventional-changelog": "catalog:",
     "vite-plus": "catalog:"
+  },
+  "config": {
+    "commitizen": {
+      "path": "cz-conventional-changelog"
+    }
   },
   "devEngines": {
     "packageManager": {
