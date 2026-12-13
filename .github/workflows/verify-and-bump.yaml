@@ -1,6 +1,7 @@
 jobs:
   release:
     runs-on: ubuntu-latest
+    environment: release
     permissions:
       contents: write
     steps:
@@ -15,7 +16,6 @@ jobs:
           run-install: true
 
       - name: semantic-release
-        environment: release
         run: vp exec semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
