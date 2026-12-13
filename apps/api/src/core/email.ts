@@ -1,8 +1,10 @@
 import type { CreateEmailResponseSuccess, ErrorResponse } from "resend";
 import { Resend } from "resend";
+
+import { env } from "../config/env.js";
 import { logger } from "./logger.js";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = new Resend(env.RESEND_API_KEY);
 const emailLogger = logger.getChild(["email"]);
 
 function toError(value: unknown): Error {
@@ -61,3 +63,5 @@ export const sendEmail = async ({
     return { success: false, error: normalizedError };
   }
 };
+
+export type SendEmail = typeof sendEmail;

@@ -3,9 +3,9 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 
 import { schema } from "@vegelivery/db";
 
-import { db } from "./db.js";
-import { env } from "../env.js";
-import { sendEmail } from "./email.js";
+import { env } from "../../config/env.js";
+import { db } from "../../core/db.js";
+import { sendEmail } from "../../core/email.js";
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
@@ -22,14 +22,13 @@ export const auth = betterAuth({
     },
   },
 
-  // Auth configuration options
   emailAndPassword: {
     enabled: true,
     autoSignIn: false,
     requireEmailVerification: true,
   },
   emailVerification: {
-    sendVerificationEmail: async ({ user, url, token }, request) => {
+    sendVerificationEmail: async ({ user, url }) => {
       await sendEmail({
         to: user.email,
         subject: "Verify your email address",

@@ -5,7 +5,7 @@
     "dev": "tsx watch --env-file=.env src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "auth:generate": "auth generate --config src/lib/auth.ts --adapter drizzle --dialect postgresql --output ../../packages/db/src/schema/auth.ts --yes"
+    "auth:generate": "auth generate --config src/modules/auth/auth.ts --adapter drizzle --dialect postgresql --output ../../packages/db/src/schema/auth.ts --yes"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.4",
