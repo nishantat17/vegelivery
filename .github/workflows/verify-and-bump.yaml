@@ -1,3 +1,9 @@
+name: Release version bump
+
+on:
+  push:
+    branches: [main]
+
 jobs:
   release:
     runs-on: ubuntu-latest
