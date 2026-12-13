@@ -9,12 +9,14 @@
     "dev:api": "pnpm --filter api run dev"
   },
   "dependencies": {
+    "commitizen": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@cloudflare/oxlint-config": "^0.2.0",
     "@commitlint/cli": "catalog:",
     "@commitlint/config-conventional": "catalog:",
+    "@commitlint/types": "catalog:",
     "vite-plus": "catalog:"
   },
   "devEngines": {
