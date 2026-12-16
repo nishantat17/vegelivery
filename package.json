@@ -1,6 +1,6 @@
 {
   "name": "vegelivery",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -29,15 +29,8 @@
       "path": "cz-conventional-changelog"
     }
   },
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.26.0",
-      "onFail": "download"
-    }
-  },
+  "releaseNumber": 2,
   "engines": {
     "node": ">=22.18.0"
-  },
-  "releaseNumber": 1
+  }
 }
