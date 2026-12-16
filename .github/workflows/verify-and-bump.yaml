@@ -21,6 +21,9 @@ jobs:
           cache: true
           run-install: true
 
+      - name: remove devEngines
+        run: pnpm pkg delete devEngines
+
       - name: semantic-release
         run: vp exec semantic-release
         env:
