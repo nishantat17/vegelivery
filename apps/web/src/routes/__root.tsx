@@ -4,6 +4,7 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import { RootProvider } from "fumadocs-ui/provider/tanstack";
 
 import appCss from "../styles.css?url";
+import { QueryProvider } from "#/lib/query-provider";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -37,7 +38,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="font-sans antialiased">
-        <RootProvider>{children}</RootProvider>
+        <RootProvider>
+          <QueryProvider>
+            {children}
+          </QueryProvider>
+        </RootProvider>
         <TanStackDevtools
           config={{
             position: "bottom-right",

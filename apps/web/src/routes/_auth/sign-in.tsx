@@ -1,7 +1,9 @@
 import { useState } from "react";
-import type { FormEvent } from "react";
+import type { SyntheticEvent } from "react";
 import {
+  AlertCircleIcon,
   ArrowRight01Icon,
+  CheckmarkCircle04Icon,
   EyeIcon,
   LockPasswordIcon,
   Mail01Icon,
@@ -17,34 +19,79 @@ import {
   Label,
   Spinner,
   TextField,
+  toast,
 } from "@heroui/react";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { zodValidator } from "@tanstack/zod-adapter";
+import { authClient } from "#/lib/auth-client";
+import { z } from "zod";
+import { useMutation } from "@tanstack/react-query";
+
+const searchParams = z.object({
+  redirect: z.string().regex(/^\/*/).optional()
+})
 
 export const Route = createFileRoute("/_auth/sign-in")({
   head: () => ({
     meta: [{ title: "Sign in | Vegelivery" }],
   }),
+  validateSearch: zodValidator(searchParams),
   component: SignInPage,
 });
 
 function SignInPage() {
+  const { redirect: redirectURL } = Route.useSearch();
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [isPending, setIsPending] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const signInFormSchema = z
+    .object({
+      email: z.email(),
+      password: z
+        .string().min(1, "Password cannot be empty.")
+    })
+
+  const signInMutation = useMutation({
+    mutationFn: async (data: z.infer<typeof signInFormSchema>) => {
+      const { data: session, error } = await authClient.signIn.email({
+        email: data.email,
+        password: data.password,
+      });
+
+      if (error) {
+        throw new Error(error.message || "Invalid username or password.");
+      }
+
+      return session;
+    },
+    onSuccess: async () => {
+      toast("Signin successfully.", {
+        variant: "default",
+        indicator: <HugeiconsIcon icon={CheckmarkCircle04Icon} />,
+      });
+
+      await navigate({ to: redirectURL || "/admin" })
+    },
+    onError: (error) => {
+      toast("Signin failed", {
+        description: error.message,
+        variant: "danger",
+        indicator: <HugeiconsIcon icon={AlertCircleIcon} />
+      })
+    }
+  });
+
+  const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     setIsPending(true);
-    void signIn();
-  };
+    const formData = new FormData(event.currentTarget);
+    const data = Object.fromEntries(formData);
+    const parsed = signInFormSchema.safeParse(data);
+    if (!parsed.success) return;
 
-  const signIn = async () => {
     try {
-      // TODO: Replace with the real sign-in request to the API.
-      await new Promise<void>((resolve) => {
-        setTimeout(resolve, 700);
-      });
-      await navigate({ to: "/admin" });
+      await signInMutation.mutateAsync(parsed.data);
     } finally {
       setIsPending(false);
     }

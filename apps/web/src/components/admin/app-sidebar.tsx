@@ -13,7 +13,7 @@ import {
   UserIcon,
 } from "@hugeicons/core-free-icons";
 import { cn, Dropdown, Label, linkVariants } from "@heroui/react";
-import { Link as RouterLink, useLocation } from "@tanstack/react-router";
+import { Link as RouterLink, useLocation, useRouter } from "@tanstack/react-router";
 
 import {
   Sidebar,
@@ -29,6 +29,7 @@ import {
   SidebarRail,
   useSidebar,
 } from "#/components/ui/sidebar";
+import { authClient } from "#/lib/auth-client";
 
 const brandLinkSlots = linkVariants();
 
@@ -134,6 +135,7 @@ function NavGroup({
 
 export function AppSidebar() {
   const { pathname } = useLocation();
+  const router = useRouter();
 
   return (
     <Sidebar collapsible="icon">
@@ -196,8 +198,12 @@ export function AppSidebar() {
                     <HugeiconsIcon icon={Settings01Icon} className="size-4 text-muted" />
                     <Label>Settings</Label>
                   </Dropdown.Item>
-                  <Dropdown.Item id="logout" textValue="Log out" variant="danger">
-                    <HugeiconsIcon icon={LogOutIcon} className="size-4" />
+                  <Dropdown.Item id="logout" textValue="Log out" variant="danger" onClick={async () => await authClient.signOut({
+                    fetchOptions: {
+                      onSuccess: () => router.navigate({ to: "/sign-in" })
+                    }
+                  })}>
+                    <HugeiconsIcon icon={LogOutIcon} className="size-4 text-red-400" />
                     <Label>Log out</Label>
                   </Dropdown.Item>
                 </Dropdown.Menu>

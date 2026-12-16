@@ -44,7 +44,7 @@ export const sendEmail = async ({
 > => {
   try {
     const { data, error } = await resend.emails.send({
-      from: "Vegelivery",
+      from: "Vegelivery <nbhagat.dev@outlook.com>",
       to: [to],
       subject,
       html,

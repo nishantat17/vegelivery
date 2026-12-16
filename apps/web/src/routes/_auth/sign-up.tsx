@@ -1,6 +1,6 @@
-import { useState } from "react";
-import type { FormEvent } from "react";
+import { useState, type SyntheticEvent } from "react";
 import {
+  AlertCircleIcon,
   ArrowRight01Icon,
   EyeIcon,
   LockPasswordIcon,
@@ -19,8 +19,14 @@ import {
   Label,
   Spinner,
   TextField,
+  toast,
 } from "@heroui/react";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useMutation } from "@tanstack/react-query";
+import { z } from "zod";
+import { CheckmarkCircle04Icon } from "@hugeicons/core-free-icons";
+
+import { authClient } from "#/lib/auth-client";
 
 export const Route = createFileRoute("/_auth/sign-up")({
   head: () => ({
@@ -35,19 +41,63 @@ function SignUpPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [isPending, setIsPending] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setIsPending(true);
-    void signUp();
-  };
+  const signUpFormSchema = z
+    .object({
+      email: z.email(),
+      // username: z.string().trim().min(3, "Username must be atleast 3 characters."),
+      password: z
+        .string()
+        .regex(/[a-z]/, "Must contain at least one lowercase letter")
+        .regex(/[A-Z]/, "Must contain at least one uppercase letter")
+        .regex(/\d/, "Must contain at least one number")
+        .regex(/[@$!%*?&]/, "Must contain at least one special character (@$!%*?&)"),
+      confirmPassword: z.string(),
+      name: z.string().trim().min(2, "Name must be atleast 2 characters."),
+    })
+    .refine((form) => form.password === form.confirmPassword, {
+      error: "Passwords do not match.",
+      path: ["confirmPassword"],
+    });
 
-  const signUp = async () => {
-    try {
-      // TODO: Replace with the real sign-up request to the API.
-      await new Promise<void>((resolve) => {
-        setTimeout(resolve, 700);
+  const signUpMutation = useMutation({
+    mutationFn: async (data: z.infer<typeof signUpFormSchema>) => {
+      await authClient.signUp.email({
+        email: data.email,
+        password: data.password,
+        name: data.name,
       });
-      await navigate({ to: "/sign-in" });
+    },
+    onSuccess: async () => {
+      toast("Signup successfully.", {
+        variant: "default",
+        indicator: <HugeiconsIcon icon={CheckmarkCircle04Icon} />,
+      });
+      await navigate({
+        to: "/sign-in",
+      })
+    },
+    onError: (error) => {
+      toast("Signup failed", {
+        description: error.message,
+        variant: "danger",
+        indicator: <HugeiconsIcon icon={AlertCircleIcon} />
+      })
+    }
+  });
+
+  const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
+    try {
+      event.preventDefault();
+      setIsPending(true);
+      const formData = new FormData(event.currentTarget);
+      const data = Object.fromEntries(formData);
+
+      const { data: successData, success } = signUpFormSchema.safeParse(data);
+      if (success) {
+        await signUpMutation.mutateAsync(successData);
+      }
+    } catch {
+      toast("Something is wrong!");
     } finally {
       setIsPending(false);
     }
@@ -61,7 +111,10 @@ function SignUpPage() {
       </div>
 
       <Form className="flex flex-col gap-5" onSubmit={handleSubmit}>
-        <TextField isRequired name="name">
+        <TextField
+          isRequired
+          name="name"
+        >
           <Label>Full name</Label>
           <InputGroup>
             <InputGroup.Prefix>

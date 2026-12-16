@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { DeliveryTruck01Icon, Leaf01Icon, NaturalFoodIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { IconSvgElement } from "@hugeicons/react";
@@ -6,10 +5,9 @@ import { cn } from "@heroui/react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   Link,
+  Outlet,
   createFileRoute,
-  useChildMatches,
   useLocation,
-  useRouter,
 } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_auth")({
@@ -53,24 +51,6 @@ function BrandMark({ className }: { className?: string }) {
   );
 }
 
-function FrozenChildRoute() {
-  const router = useRouter();
-  const childMatches = useChildMatches();
-  const [routeId] = useState(childMatches[0]?.routeId);
-
-  if (!routeId) {
-    return null;
-  }
-
-  const Component = router.routesById[routeId]?.options.component;
-
-  if (!Component) {
-    return null;
-  }
-
-  return <Component />;
-}
-
 function AnimatedForm() {
   const { pathname } = useLocation();
 
@@ -84,7 +64,7 @@ function AnimatedForm() {
         initial={{ opacity: 0 }}
         transition={{ duration: 0.25, ease: "easeInOut" }}
       >
-        <FrozenChildRoute />
+        <Outlet />
       </motion.div>
     </AnimatePresence>
   );

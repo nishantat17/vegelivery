@@ -21,6 +21,8 @@
     "@semantic-release/exec": "catalog:",
     "@semantic-release/git": "catalog:",
     "cz-conventional-changelog": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
     "semantic-release": "catalog:",
     "vite-plus": "catalog:"
   },
