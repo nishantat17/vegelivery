@@ -32,7 +32,7 @@
     "prepublishOnly": "vp run build"
   },
   "dependencies": {
-    "zod": "catalog:"
+    "@hono/zod-openapi": "catalog:"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",

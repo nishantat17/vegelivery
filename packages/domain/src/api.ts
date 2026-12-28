@@ -1,4 +1,4 @@
-import z from "zod";
+import { z } from "@hono/zod-openapi";
 
 const vegetable = z.object({
   id: z.uuid(),
@@ -36,6 +36,7 @@ export const createVegetableRequest = z.object({
       "File must be a valid imge.",
     )
     .max(5 * 1024 * 1024, "File size must not exceed 5MB.")
+    .openapi({ type: "string", format: "binary" })
     .optional(),
 });
 

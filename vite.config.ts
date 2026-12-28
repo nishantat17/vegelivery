@@ -23,10 +23,13 @@ export default defineConfig({
   run: {
     cache: true,
     tasks: {
-      serve: {
+      dev: {
+        cache: false,
+        // command:
+        //   "FORCE_COLOR=1 pnpm --color=always --parallel --filter @vegelivery/web --filter @vegelivery/api run dev",
+        dependsOn: ["@vegelivery/db#build", "@vegelivery/domain#build"],
         command:
-          "FORCE_COLOR=1 pnpm --color=always --parallel --filter @vegelivery/web --filter @vegelivery/api run dev",
-        dependsOn: ["@vegelivery/db#dev", "@vegelivery/domain#dev"],
+          "pnpm --parallel --filter @vegelivery/db --filter @vegelivery/domain --filter @vegelivery/web --filter @vegelivery/api run dev",
       },
     },
   },
