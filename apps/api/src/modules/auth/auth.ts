@@ -21,7 +21,6 @@ export const auth = betterAuth({
       generateId: "uuid",
     },
   },
-
   emailAndPassword: {
     enabled: true,
     autoSignIn: false,

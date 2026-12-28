@@ -2,22 +2,27 @@ import { Separator } from "@heroui/react";
 import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 
 import { AppSidebar } from "#/components/admin/app-sidebar";
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "#/components/ui/sidebar";
-import { authClient } from "#/lib/auth-client";
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "#/components/ui/sidebar";
+import { getSession } from "#/lib/auth.functions";
 
 export const Route = createFileRoute("/admin")({
   beforeLoad: async ({ location }) => {
-    const session = await authClient.getSession();
-    if (!session.data) {
+    const data = await getSession();
+    if (!data) {
+      // oxlint-disable-next-line typescript/only-throw-error
       throw redirect({
         to: "/sign-in",
         search: {
-          redirect: location.href
-        }
-      })
+          redirect: location.href,
+        },
+      });
     }
 
-    return { user: session.data?.user, session: session.data.session }
+    return { user: data?.user, session: data?.session };
   },
   component: AdminLayout,
 });

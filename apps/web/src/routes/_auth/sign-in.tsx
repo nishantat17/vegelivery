@@ -28,8 +28,8 @@ import { z } from "zod";
 import { useMutation } from "@tanstack/react-query";
 
 const searchParams = z.object({
-  redirect: z.string().regex(/^\/*/).optional()
-})
+  redirect: z.string().regex(/^\/*/).optional(),
+});
 
 export const Route = createFileRoute("/_auth/sign-in")({
   head: () => ({
@@ -45,12 +45,10 @@ function SignInPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [isPending, setIsPending] = useState(false);
 
-  const signInFormSchema = z
-    .object({
-      email: z.email(),
-      password: z
-        .string().min(1, "Password cannot be empty.")
-    })
+  const signInFormSchema = z.object({
+    email: z.email(),
+    password: z.string().min(1, "Password cannot be empty."),
+  });
 
   const signInMutation = useMutation({
     mutationFn: async (data: z.infer<typeof signInFormSchema>) => {
@@ -71,15 +69,15 @@ function SignInPage() {
         indicator: <HugeiconsIcon icon={CheckmarkCircle04Icon} />,
       });
 
-      await navigate({ to: redirectURL || "/admin" })
+      await navigate({ to: redirectURL || "/admin" });
     },
     onError: (error) => {
       toast("Signin failed", {
         description: error.message,
         variant: "danger",
-        indicator: <HugeiconsIcon icon={AlertCircleIcon} />
-      })
-    }
+        indicator: <HugeiconsIcon icon={AlertCircleIcon} />,
+      });
+    },
   });
 
   const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
@@ -88,7 +86,9 @@ function SignInPage() {
     const formData = new FormData(event.currentTarget);
     const data = Object.fromEntries(formData);
     const parsed = signInFormSchema.safeParse(data);
-    if (!parsed.success) return;
+    if (!parsed.success) {
+      return;
+    }
 
     try {
       await signInMutation.mutateAsync(parsed.data);
@@ -100,18 +100,28 @@ function SignInPage() {
   return (
     <div className="flex flex-col">
       <div className="mb-8 flex flex-col gap-2">
-        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Welcome back</h2>
-        <p className="text-sm text-muted">Sign in to continue to your Vegelivery account.</p>
+        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          Welcome back
+        </h2>
+        <p className="text-sm text-muted">
+          Sign in to continue to your Vegelivery account.
+        </p>
       </div>
 
-      <Form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+      <Form
+        className="flex flex-col gap-5"
+        onSubmit={(e) => void handleSubmit(e)}
+      >
         <TextField isRequired name="email" type="email">
           <Label>Email address</Label>
           <InputGroup>
             <InputGroup.Prefix>
               <HugeiconsIcon icon={Mail01Icon} className="size-4 text-muted" />
             </InputGroup.Prefix>
-            <InputGroup.Input autoComplete="email" placeholder="you@example.com" />
+            <InputGroup.Input
+              autoComplete="email"
+              placeholder="you@example.com"
+            />
           </InputGroup>
           <FieldError />
         </TextField>
@@ -120,7 +130,10 @@ function SignInPage() {
           <Label>Password</Label>
           <InputGroup>
             <InputGroup.Prefix>
-              <HugeiconsIcon icon={LockPasswordIcon} className="size-4 text-muted" />
+              <HugeiconsIcon
+                icon={LockPasswordIcon}
+                className="size-4 text-muted"
+              />
             </InputGroup.Prefix>
             <InputGroup.Input
               autoComplete="current-password"
@@ -154,12 +167,20 @@ function SignInPage() {
           </Checkbox.Content>
         </Checkbox>
 
-        <Button className="mt-1" fullWidth isPending={isPending} size="lg" type="submit">
+        <Button
+          className="mt-1"
+          fullWidth
+          isPending={isPending}
+          size="lg"
+          type="submit"
+        >
           {({ isPending: pending }) => (
             <>
               {pending ? <Spinner color="current" size="sm" /> : null}
               {pending ? "Signing in..." : "Sign in"}
-              {pending ? null : <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />}
+              {pending ? null : (
+                <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
+              )}
             </>
           )}
         </Button>

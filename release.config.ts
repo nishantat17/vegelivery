@@ -15,10 +15,17 @@ const config: GlobalConfig = {
       },
     ],
     [
+      "@semantic-release/exec",
+      {
+        prepareCmd: "pnpm install --lockfile-only",
+      },
+    ],
+    [
       "@semantic-release/git",
       {
-        assets: ["package.json", "pnpm-lock.yaml"],
-        message: "chore(release): :bookmark: ${nextRelease.version} (releaseNumber bump) [skip ci]",
+        assets: ["package.json"],
+        message:
+          "chore(release): :bookmark: ${nextRelease.version} (releaseNumber bump) [skip ci]",
       },
     ],
   ],

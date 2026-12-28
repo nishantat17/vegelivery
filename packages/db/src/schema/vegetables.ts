@@ -1,15 +1,19 @@
-import { pgTable, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
+import { pgTable, uuid, varchar, text, numeric } from "drizzle-orm/pg-core";
+import { timeStamps } from "./commons.ts";
 
 export const vegetables = pgTable("vegetables", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: varchar("name", {
     length: 20,
   }),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .notNull()
-    .$onUpdate(() => new Date()),
+  description: text("description"),
+  pricePerKg: numeric("price_per_kg", {
+    mode: "number",
+    precision: 5,
+    scale: 2,
+  }),
+  imgUrl: text("img_url"),
+  ...timeStamps,
 });
 
 export type Vegetable = typeof vegetables.$inferSelect;

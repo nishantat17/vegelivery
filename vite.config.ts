@@ -5,7 +5,9 @@ export default defineConfig({
   staged: {
     "*": "vp check --fix",
   },
-  fmt: {},
+  fmt: {
+    printWidth: 80,
+  },
   lint: {
     extends: [cloudflare],
     env: cloudflare.env,
@@ -24,7 +26,7 @@ export default defineConfig({
       serve: {
         command:
           "FORCE_COLOR=1 pnpm --color=always --parallel --filter @vegelivery/web --filter @vegelivery/api run dev",
-        dependsOn: ["@vegelivery/db#build"],
+        dependsOn: ["@vegelivery/db#dev", "@vegelivery/domain#dev"],
       },
     },
   },

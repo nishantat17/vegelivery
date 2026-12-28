@@ -8,6 +8,13 @@
       "when": 1796920342897,
       "tag": "0000_short_talkback",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798450045835,
+      "tag": "0001_skinny_sentinels",
+      "breakpoints": true
     }
   ]
 }

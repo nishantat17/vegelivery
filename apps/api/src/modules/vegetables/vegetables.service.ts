@@ -1,17 +1,20 @@
 import type { Vegetable } from "@vegelivery/db";
+import type { CreateVegetableRequest } from "@vegelivery/domain/api";
 
 import type { VegetablesRepository } from "./vegetables.repository.js";
-import type { CreateVegetableInput } from "./vegetables.schemas.js";
 
 export interface VegetablesService {
-  create: (input: CreateVegetableInput) => Promise<Vegetable>;
+  create: (input: CreateVegetableRequest) => Promise<Vegetable>;
   findAll: () => Promise<Array<Vegetable>>;
   findById: (id: string) => Promise<Vegetable | null>;
 }
 
-export function vegetablesService(repository: VegetablesRepository): VegetablesService {
+export function vegetablesService(
+  repository: VegetablesRepository,
+): VegetablesService {
   return {
     create: async (input) => {
+      // TODO: upload to s3 and add key to imgUrl
       return repository.create(input);
     },
     findAll: async () => {

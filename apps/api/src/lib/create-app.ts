@@ -13,7 +13,9 @@ export type CreateAppOptions = {
   logger?: AppLogger;
 };
 
-function resolveLogger(logger: AppLogger | undefined): MiddlewareHandler | undefined {
+function resolveLogger(
+  logger: AppLogger | undefined,
+): MiddlewareHandler | undefined {
   if (logger === false) {
     return undefined;
   }

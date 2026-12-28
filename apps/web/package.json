@@ -25,6 +25,8 @@
     "@tanstack/react-router-devtools": "1.167.5",
     "@tanstack/react-start": "1.170.1",
     "@tanstack/zod-adapter": "catalog:",
+    "@vegelivery/db": "catalog:",
+    "@vegelivery/domain": "catalog:",
     "better-auth": "catalog:",
     "fumadocs-core": "catalog:",
     "fumadocs-mdx": "catalog:",

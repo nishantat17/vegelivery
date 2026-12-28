@@ -1,4 +1,5 @@
-import { useState, type SyntheticEvent } from "react";
+import { useState } from "react";
+import type { SyntheticEvent } from "react";
 import {
   AlertCircleIcon,
   ArrowRight01Icon,
@@ -50,7 +51,10 @@ function SignUpPage() {
         .regex(/[a-z]/, "Must contain at least one lowercase letter")
         .regex(/[A-Z]/, "Must contain at least one uppercase letter")
         .regex(/\d/, "Must contain at least one number")
-        .regex(/[@$!%*?&]/, "Must contain at least one special character (@$!%*?&)"),
+        .regex(
+          /[@$!%*?&]/,
+          "Must contain at least one special character (@$!%*?&)",
+        ),
       confirmPassword: z.string(),
       name: z.string().trim().min(2, "Name must be atleast 2 characters."),
     })
@@ -74,15 +78,15 @@ function SignUpPage() {
       });
       await navigate({
         to: "/sign-in",
-      })
+      });
     },
     onError: (error) => {
       toast("Signup failed", {
         description: error.message,
         variant: "danger",
-        indicator: <HugeiconsIcon icon={AlertCircleIcon} />
-      })
-    }
+        indicator: <HugeiconsIcon icon={AlertCircleIcon} />,
+      });
+    },
   });
 
   const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
@@ -106,15 +110,19 @@ function SignUpPage() {
   return (
     <div className="flex flex-col">
       <div className="mb-8 flex flex-col gap-2">
-        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Create your account</h2>
-        <p className="text-sm text-muted">Fresh groceries are just a few details away.</p>
+        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          Create your account
+        </h2>
+        <p className="text-sm text-muted">
+          Fresh groceries are just a few details away.
+        </p>
       </div>
 
-      <Form className="flex flex-col gap-5" onSubmit={handleSubmit}>
-        <TextField
-          isRequired
-          name="name"
-        >
+      <Form
+        className="flex flex-col gap-5"
+        onSubmit={(e) => void handleSubmit(e)}
+      >
+        <TextField isRequired name="name">
           <Label>Full name</Label>
           <InputGroup>
             <InputGroup.Prefix>
@@ -131,7 +139,10 @@ function SignUpPage() {
             <InputGroup.Prefix>
               <HugeiconsIcon icon={Mail01Icon} className="size-4 text-muted" />
             </InputGroup.Prefix>
-            <InputGroup.Input autoComplete="email" placeholder="you@example.com" />
+            <InputGroup.Input
+              autoComplete="email"
+              placeholder="you@example.com"
+            />
           </InputGroup>
           <FieldError />
         </TextField>
@@ -156,7 +167,10 @@ function SignUpPage() {
           <Label>Password</Label>
           <InputGroup>
             <InputGroup.Prefix>
-              <HugeiconsIcon icon={LockPasswordIcon} className="size-4 text-muted" />
+              <HugeiconsIcon
+                icon={LockPasswordIcon}
+                className="size-4 text-muted"
+              />
             </InputGroup.Prefix>
             <InputGroup.Input
               autoComplete="new-password"
@@ -178,7 +192,9 @@ function SignUpPage() {
               </Button>
             </InputGroup.Suffix>
           </InputGroup>
-          <Description>At least 8 characters with one letter and one number.</Description>
+          <Description>
+            At least 8 characters with one letter and one number.
+          </Description>
           <FieldError />
         </TextField>
 
@@ -186,12 +202,17 @@ function SignUpPage() {
           isRequired
           name="confirmPassword"
           type="password"
-          validate={(value) => (value === password ? null : "Passwords do not match")}
+          validate={(value) =>
+            value === password ? null : "Passwords do not match"
+          }
         >
           <Label>Confirm password</Label>
           <InputGroup>
             <InputGroup.Prefix>
-              <HugeiconsIcon icon={LockPasswordIcon} className="size-4 text-muted" />
+              <HugeiconsIcon
+                icon={LockPasswordIcon}
+                className="size-4 text-muted"
+              />
             </InputGroup.Prefix>
             <InputGroup.Input
               autoComplete="new-password"
@@ -212,12 +233,20 @@ function SignUpPage() {
           <FieldError>You must accept the terms to continue.</FieldError>
         </Checkbox>
 
-        <Button className="mt-1" fullWidth isPending={isPending} size="lg" type="submit">
+        <Button
+          className="mt-1"
+          fullWidth
+          isPending={isPending}
+          size="lg"
+          type="submit"
+        >
           {({ isPending: pending }) => (
             <>
               {pending ? <Spinner color="current" size="sm" /> : null}
               {pending ? "Creating account..." : "Create account"}
-              {pending ? null : <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />}
+              {pending ? null : (
+                <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
+              )}
             </>
           )}
         </Button>

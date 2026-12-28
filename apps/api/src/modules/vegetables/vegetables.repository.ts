@@ -1,11 +1,10 @@
-import type { Vegetable } from "@vegelivery/db";
+import type { NewVegetable, Vegetable } from "@vegelivery/db";
 import { vegetables } from "@vegelivery/db";
 
 import type { Database } from "../../core/db.js";
-import type { CreateVegetableInput } from "./vegetables.schemas.js";
 
 export interface VegetablesRepository {
-  create: (input: CreateVegetableInput) => Promise<Vegetable>;
+  create: (input: NewVegetable) => Promise<Vegetable>;
   findAll: () => Promise<Array<Vegetable>>;
   findById: (id: string) => Promise<Vegetable | null>;
 }
@@ -13,7 +12,15 @@ export interface VegetablesRepository {
 export function vegetablesRepository(db: Database): VegetablesRepository {
   return {
     create: async (input) => {
-      const [vegetable] = await db.insert(vegetables).values({ name: input.name }).returning();
+      const [vegetable] = await db
+        .insert(vegetables)
+        .values({
+          name: input.name,
+          description: input.description,
+          pricePerKg: input.pricePerKg,
+          imgUrl: input.imgUrl,
+        })
+        .returning();
 
       if (!vegetable) {
         throw new Error("Failed to create vegetable");

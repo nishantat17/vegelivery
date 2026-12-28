@@ -1,14 +1,16 @@
 import { createRoute, OpenAPIHono } from "@hono/zod-openapi";
+import { bodyLimit } from "hono/body-limit";
 
 import { vegetablesController } from "./vegetables.controller.js";
-import {
-  createVegetableSchema,
-  vegetableErrorResponseSchema,
-  vegetableIdParamsSchema,
-  vegetableResponseSchema,
-  vegetablesResponseSchema,
-} from "./vegetables.schemas.js";
 import type { VegetablesService } from "./vegetables.service.js";
+import {
+  createVegetableRequest,
+  createVegetableResponse,
+  errorResponse,
+  getAllVegetablesResponse,
+  getVegetableByIdRequest,
+  getVegetableByIdResponse,
+} from "@vegelivery/domain/api";
 
 export const createVegetableRoute = createRoute({
   method: "post",
@@ -16,11 +18,18 @@ export const createVegetableRoute = createRoute({
   description: "Create new vegetable.",
   tags: ["Vegetables"],
   path: "/",
+  middleware: [
+    bodyLimit({
+      maxSize: 5 * 1024 * 1024,
+      onError: (c) => c.json({ error: "File size is too large." }, 413),
+    }),
+  ],
   request: {
     body: {
+      required: true,
       content: {
-        "application/json": {
-          schema: createVegetableSchema,
+        "multipart/form-data": {
+          schema: createVegetableRequest,
         },
       },
     },
@@ -29,7 +38,7 @@ export const createVegetableRoute = createRoute({
     201: {
       content: {
         "application/json": {
-          schema: vegetableResponseSchema,
+          schema: createVegetableResponse,
         },
       },
       description: "Vegetable item created.",
@@ -46,7 +55,7 @@ export const readVegetablesRoute = createRoute({
     200: {
       content: {
         "application/json": {
-          schema: vegetablesResponseSchema,
+          schema: getAllVegetablesResponse,
         },
       },
       description: "All vegetable items.",
@@ -60,13 +69,13 @@ export const readVegetableRoute = createRoute({
   tags: ["Vegetables"],
   path: "/{id}",
   request: {
-    params: vegetableIdParamsSchema,
+    params: getVegetableByIdRequest,
   },
   responses: {
     200: {
       content: {
         "application/json": {
-          schema: vegetableResponseSchema,
+          schema: getVegetableByIdResponse,
         },
       },
       description: "Vegetable item.",
@@ -74,7 +83,7 @@ export const readVegetableRoute = createRoute({
     404: {
       content: {
         "application/json": {
-          schema: vegetableErrorResponseSchema,
+          schema: errorResponse,
         },
       },
       description: "Vegetable item not found.",

@@ -102,7 +102,10 @@ function SidebarProvider({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === SIDEBAR_KEYBOARD_SHORTCUT && (event.metaKey || event.ctrlKey)) {
+      if (
+        event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
+        (event.metaKey || event.ctrlKey)
+      ) {
         event.preventDefault();
         toggleSidebar();
       }
@@ -185,7 +188,12 @@ function Sidebar({
   return (
     <>
       {/* Mobile sidebar (HeroUI Sheet, like shadcn's Sheet-based mobile sidebar) */}
-      <Sheet isOpen={openMobile} onOpenChange={setOpenMobile} placement={side} isDismissable>
+      <Sheet
+        isOpen={openMobile}
+        onOpenChange={setOpenMobile}
+        placement={side}
+        isDismissable
+      >
         <Sheet.Backdrop variant="opaque">
           <Sheet.Content className="w-(--sidebar-width) max-w-[85vw] rounded-none">
             <Sheet.Dialog
@@ -215,7 +223,9 @@ function Sidebar({
           surfaceVariants(),
           "group/sidebar sticky top-0 z-10 hidden h-svh shrink-0 flex-col border-border transition-[width] duration-200 ease-linear md:flex",
           side === "left" ? "border-r" : "border-l",
-          state === "expanded" ? "w-(--sidebar-width)" : "w-(--sidebar-width-icon)",
+          state === "expanded"
+            ? "w-(--sidebar-width)"
+            : "w-(--sidebar-width-icon)",
           className,
         )}
         {...props}
@@ -226,7 +236,10 @@ function Sidebar({
   );
 }
 
-function SidebarTrigger({ className, ...props }: ComponentProps<typeof Button>) {
+function SidebarTrigger({
+  className,
+  ...props
+}: ComponentProps<typeof Button>) {
   const { toggleSidebar } = useSidebar();
 
   return (
@@ -268,7 +281,10 @@ function SidebarInset({ className, ...props }: ComponentProps<"main">) {
   return (
     <main
       data-slot="sidebar-inset"
-      className={cn("relative flex min-w-0 flex-1 flex-col bg-background", className)}
+      className={cn(
+        "relative flex min-w-0 flex-1 flex-col bg-background",
+        className,
+      )}
       {...props}
     />
   );
@@ -341,7 +357,11 @@ function SidebarGroupLabel({ className, ...props }: ComponentProps<"div">) {
 
 function SidebarGroupContent({ className, ...props }: ComponentProps<"div">) {
   return (
-    <div data-slot="sidebar-group-content" className={cn("w-full text-sm", className)} {...props} />
+    <div
+      data-slot="sidebar-group-content"
+      className={cn("w-full text-sm", className)}
+      {...props}
+    />
   );
 }
 
@@ -431,7 +451,11 @@ function SidebarMenuButton({
 }
 
 function SidebarMenuBadge({ className, ...props }: ComponentProps<"span">) {
-  const slots = chipVariants({ color: "default", variant: "secondary", size: "sm" });
+  const slots = chipVariants({
+    color: "default",
+    variant: "secondary",
+    size: "sm",
+  });
 
   return (
     <span
@@ -447,9 +471,16 @@ function SidebarMenuBadge({ className, ...props }: ComponentProps<"span">) {
   );
 }
 
-function SidebarSeparator({ className, ...props }: ComponentProps<typeof Separator>) {
+function SidebarSeparator({
+  className,
+  ...props
+}: ComponentProps<typeof Separator>) {
   return (
-    <Separator data-slot="sidebar-separator" className={cn("mx-3 w-auto", className)} {...props} />
+    <Separator
+      data-slot="sidebar-separator"
+      className={cn("mx-3 w-auto", className)}
+      {...props}
+    />
   );
 }
 

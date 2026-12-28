@@ -6,6 +6,8 @@ packages:
 catalogMode: prefer
 
 catalog:
+  "@aws-sdk/client-s3": 3.1197.0
+  "@aws-sdk/s3-request-presigner": 3.1197.0
   "@commitlint/cli": ^21.3.0
   "@commitlint/config-conventional": ^21.3.0
   "@commitlint/types": ^21.3.0
@@ -28,6 +30,7 @@ catalog:
   "@types/node": ^26.6.5
   "@types/pg": 8.23.1
   "@vegelivery/db": workspace:*
+  "@vegelivery/domain": workspace:*
   auth: 1.7.30
   better-auth: 1.7.30
   commitizen: ^6.1.0

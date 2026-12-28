@@ -8,6 +8,8 @@
     "auth:generate": "auth generate --config src/modules/auth/auth.ts --adapter drizzle --dialect postgresql --output ../../packages/db/src/schema/auth.ts --yes"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "catalog:",
+    "@aws-sdk/s3-request-presigner": "catalog:",
     "@hono/node-server": "^2.1.4",
     "@hono/zod-openapi": "catalog:",
     "@logtape/hono": "catalog:",
@@ -15,6 +17,7 @@
     "@scalar/hono-api-reference": "catalog:",
     "@t3-oss/env-core": "catalog:",
     "@vegelivery/db": "catalog:",
+    "@vegelivery/domain": "catalog:",
     "better-auth": "catalog:",
     "hono": "^5.0.0",
     "resend": "catalog:",

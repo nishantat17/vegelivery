@@ -1,4 +1,8 @@
-import { DeliveryTruck01Icon, Leaf01Icon, NaturalFoodIcon } from "@hugeicons/core-free-icons";
+import {
+  DeliveryTruck01Icon,
+  Leaf01Icon,
+  NaturalFoodIcon,
+} from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { IconSvgElement } from "@hugeicons/react";
 import { cn } from "@heroui/react";
@@ -85,7 +89,9 @@ function AuthLayout() {
 
         <Link to="/" className="relative flex w-fit items-center gap-3">
           <BrandMark className="bg-accent-foreground text-accent" />
-          <span className="text-lg font-semibold tracking-tight">Vegelivery</span>
+          <span className="text-lg font-semibold tracking-tight">
+            Vegelivery
+          </span>
         </Link>
 
         <div className="relative max-w-md">
@@ -93,7 +99,8 @@ function AuthLayout() {
             Fresh from the farm, straight to your door.
           </h1>
           <p className="mt-4 text-base leading-relaxed text-accent-foreground/80">
-            Seasonal vegetables, everyday essentials, and a little more goodness in every basket.
+            Seasonal vegetables, everyday essentials, and a little more goodness
+            in every basket.
           </p>
 
           <ul className="mt-10 flex flex-col gap-6">
@@ -103,7 +110,9 @@ function AuthLayout() {
                   <HugeiconsIcon icon={highlight.icon} className="size-5" />
                 </span>
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-sm font-semibold">{highlight.title}</span>
+                  <span className="text-sm font-semibold">
+                    {highlight.title}
+                  </span>
                   <span className="text-sm leading-relaxed text-accent-foreground/75">
                     {highlight.description}
                   </span>

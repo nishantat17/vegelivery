@@ -11,9 +11,15 @@ import {
   UnfoldMoreIcon,
   UserGroupIcon,
   UserIcon,
+  Sun03Icon,
+  Moon02Icon,
 } from "@hugeicons/core-free-icons";
-import { cn, Dropdown, Label, linkVariants } from "@heroui/react";
-import { Link as RouterLink, useLocation, useRouter } from "@tanstack/react-router";
+import { cn, Dropdown, Label, linkVariants, useTheme } from "@heroui/react";
+import {
+  Link as RouterLink,
+  useLocation,
+  useRouter,
+} from "@tanstack/react-router";
 
 import {
   Sidebar,
@@ -97,12 +103,16 @@ function NavMenuItem({ item, pathname }: { item: NavItem; pathname: string }) {
         {item.to ? (
           <RouterLink to={item.to} onClick={closeMobileSidebar}>
             <HugeiconsIcon icon={item.icon} className="size-4" />
-            <span className="group-data-[state=collapsed]/sidebar:hidden">{item.title}</span>
+            <span className="group-data-[state=collapsed]/sidebar:hidden">
+              {item.title}
+            </span>
           </RouterLink>
         ) : (
           <a href={item.href} onClick={closeMobileSidebar}>
             <HugeiconsIcon icon={item.icon} className="size-4" />
-            <span className="group-data-[state=collapsed]/sidebar:hidden">{item.title}</span>
+            <span className="group-data-[state=collapsed]/sidebar:hidden">
+              {item.title}
+            </span>
           </a>
         )}
       </SidebarMenuButton>
@@ -134,8 +144,25 @@ function NavGroup({
 }
 
 export function AppSidebar() {
+  const { theme, setTheme } = useTheme();
   const { pathname } = useLocation();
   const router = useRouter();
+
+  const handleToggleTheme = () => {
+    if (theme === "light") {
+      setTheme("dark");
+    } else {
+      setTheme("light");
+    }
+  };
+
+  const handleSignOut = async () => {
+    await authClient.signOut({
+      fetchOptions: {
+        onSuccess: () => router.navigate({ to: "/sign-in" }),
+      },
+    });
+  };
 
   return (
     <Sidebar collapsible="icon">
@@ -155,7 +182,9 @@ export function AppSidebar() {
               </div>
               <div className="grid flex-1 text-left leading-tight group-data-[state=collapsed]/sidebar:hidden">
                 <span className="truncate font-semibold">Vegelivery</span>
-                <span className="truncate text-xs text-muted">Admin console</span>
+                <span className="truncate text-xs text-muted">
+                  Admin console
+                </span>
               </div>
             </RouterLink>
           </SidebarMenuItem>
@@ -164,7 +193,11 @@ export function AppSidebar() {
 
       <SidebarContent>
         <NavGroup label="Overview" items={mainNav} pathname={pathname} />
-        <NavGroup label="Management" items={managementNav} pathname={pathname} />
+        <NavGroup
+          label="Management"
+          items={managementNav}
+          pathname={pathname}
+        />
         <NavGroup label="Workspace" items={secondaryNav} pathname={pathname} />
       </SidebarContent>
 
@@ -172,7 +205,11 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <Dropdown>
-              <SidebarMenuButton asChild tooltip="Admin account" className="rounded-xl">
+              <SidebarMenuButton
+                asChild
+                tooltip="Admin account"
+                className="rounded-xl"
+              >
                 <Dropdown.Trigger className="w-full flex">
                   {/* <Avatar size="sm" className="size-8 rounded-full">
                     <Avatar.Fallback className="rounded-full">
@@ -180,7 +217,9 @@ export function AppSidebar() {
                     </Avatar.Fallback>
                   </Avatar> */}
                   <div className="grid flex-1 text-left leading-tight group-data-[state=collapsed]/sidebar:hidden">
-                    <span className="truncate text-sm font-medium">Admin User</span>
+                    <span className="truncate text-sm font-medium">
+                      Admin User
+                    </span>
                   </div>
                   <HugeiconsIcon
                     icon={UnfoldMoreIcon}
@@ -191,19 +230,40 @@ export function AppSidebar() {
               <Dropdown.Popover placement="top" className="min-w-56">
                 <Dropdown.Menu aria-label="Account actions">
                   <Dropdown.Item id="profile" textValue="Profile">
-                    <HugeiconsIcon icon={UserIcon} className="size-4 text-muted" />
+                    <HugeiconsIcon
+                      icon={UserIcon}
+                      className="size-4 text-muted"
+                    />
                     <Label>Profile</Label>
                   </Dropdown.Item>
                   <Dropdown.Item id="settings" textValue="Settings">
-                    <HugeiconsIcon icon={Settings01Icon} className="size-4 text-muted" />
+                    <HugeiconsIcon
+                      icon={Settings01Icon}
+                      className="size-4 text-muted"
+                    />
                     <Label>Settings</Label>
                   </Dropdown.Item>
-                  <Dropdown.Item id="logout" textValue="Log out" variant="danger" onClick={async () => await authClient.signOut({
-                    fetchOptions: {
-                      onSuccess: () => router.navigate({ to: "/sign-in" })
-                    }
-                  })}>
-                    <HugeiconsIcon icon={LogOutIcon} className="size-4 text-red-400" />
+                  <Dropdown.Item
+                    id="theme"
+                    textValue="theme"
+                    onClick={handleToggleTheme}
+                  >
+                    <HugeiconsIcon
+                      icon={theme === "light" ? Sun03Icon : Moon02Icon}
+                      className="size-4 text-muted"
+                    />
+                    <Label>Toggle Mode</Label>
+                  </Dropdown.Item>
+                  <Dropdown.Item
+                    id="logout"
+                    textValue="Log out"
+                    variant="danger"
+                    onClick={() => void handleSignOut()}
+                  >
+                    <HugeiconsIcon
+                      icon={LogOutIcon}
+                      className="size-4 text-red-400"
+                    />
                     <Label>Log out</Label>
                   </Dropdown.Item>
                 </Dropdown.Menu>

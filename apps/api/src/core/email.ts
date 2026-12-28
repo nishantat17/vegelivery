@@ -59,7 +59,9 @@ export const sendEmail = async ({
   } catch (error) {
     const normalizedError = toError(error);
 
-    emailLogger.error(`Unexpected error sending email: ${normalizedError.message}`);
+    emailLogger.error(
+      `Unexpected error sending email: ${normalizedError.message}`,
+    );
     return { success: false, error: normalizedError };
   }
 };
