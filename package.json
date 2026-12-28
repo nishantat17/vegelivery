@@ -1,6 +1,6 @@
 {
   "name": "vegelivery",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -29,7 +29,7 @@
       "path": "cz-conventional-changelog"
     }
   },
-  "releaseNumber": 2,
+  "releaseNumber": 3,
   "engines": {
     "node": ">=22.18.0"
   }
